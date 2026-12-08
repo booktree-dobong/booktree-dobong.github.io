@@ -1,41 +1,196 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>책나무 도봉점 | 특강 신청</title>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f8f4">
+<title>책나무 도봉점 | 몰입독서 신청</title>
 <style>
-:root{--navy:#263d5a;--muted:#68788a;--blue:#eaf2fa;--line:#d7e1ea;--coral:#df725e}
-*{box-sizing:border-box}body{margin:0;background:var(--blue);color:var(--navy);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5}
-.wrap{max-width:760px;margin:auto;padding:28px 16px 48px}.hero{text-align:center;padding:12px 8px 24px}.brand{font-size:13px;letter-spacing:.14em;color:#39785f;font-weight:800}
-h1{font-size:clamp(28px,6vw,42px);margin:16px 0 10px;letter-spacing:-.05em}.lead{margin:0;color:var(--muted);font-size:14px}.panel{background:#fff;border-radius:26px;padding:24px;box-shadow:0 8px 26px #536b8310}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{min-width:0}.full{grid-column:1/-1}label,.legend{display:block;font-weight:800;margin:0 0 9px}
-input:not([type=radio]):not([type=checkbox]),textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:15px 14px;font:inherit;color:var(--navy);background:#fff}
-textarea{min-height:90px}.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{position:relative}.choice input{position:absolute;opacity:0}.choice span{display:inline-flex;min-width:62px;justify-content:center;padding:10px 14px;border:2px solid var(--line);border-radius:999px;font-weight:750;cursor:pointer}.choice input:checked+span{border-color:#769bb7;background:#edf5fb}
-.section{grid-column:1/-1;border-top:1px solid #edf1f4;padding-top:18px}.consent{display:flex;gap:10px;font-size:13px;color:var(--muted);font-weight:500}.consent input{width:19px;height:19px;flex:0 0 19px}
-button{width:100%;border:0;border-radius:16px;background:#789bb5;color:#fff;padding:17px;font-size:18px;font-weight:850;cursor:pointer}.status{display:none;margin-top:14px;padding:14px;border-radius:14px;background:#eff6f0;color:#37694c;font-size:14px}.back{display:block;text-align:center;color:#64778a;text-decoration:none;margin:18px auto}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.full,.section{grid-column:1}.panel{padding:19px}}
-</style></head><body><div class="wrap"><header class="hero"><div class="brand">✿ BOOKTREE DOBONG ✿</div><h1>특강 신청</h1><p class="lead">우리 아이에게 맞는 배움의 시간을 신청해 주세요.</p></header>
-<form class="panel" id="applicationForm"><div class="grid">
-<div class="field"><label>학생 이름*<input name="studentName" required maxlength="40" placeholder="학생 이름"></label></div>
-<div class="field"><label>학교*<input name="school" required maxlength="60" placeholder="예) 도봉초"></label></div>
-<div class="field full"><span class="legend">학년*</span><div class="choices">
-<label class="choice"><input type="radio" name="grade" value="초1" required><span>초1</span></label><label class="choice"><input type="radio" name="grade" value="초2"><span>초2</span></label><label class="choice"><input type="radio" name="grade" value="초3"><span>초3</span></label><label class="choice"><input type="radio" name="grade" value="초4"><span>초4</span></label><label class="choice"><input type="radio" name="grade" value="초5"><span>초5</span></label><label class="choice"><input type="radio" name="grade" value="초6"><span>초6</span></label><label class="choice"><input type="radio" name="grade" value="중1"><span>중1</span></label><label class="choice"><input type="radio" name="grade" value="중2"><span>중2</span></label><label class="choice"><input type="radio" name="grade" value="중3"><span>중3</span></label></div></div>
-<div class="field"><span class="legend">재원 여부*</span><div class="choices"><label class="choice"><input type="radio" name="studentType" value="재원생" required><span>재원생</span></label><label class="choice"><input type="radio" name="studentType" value="신규"><span>신규</span></label></div></div>
-<div class="field"><label>학부모 연락처*<input name="parentPhone" type="tel" required placeholder="010-0000-0000" maxlength="20"></label></div>
-<div class="field full section"><label>신청 특강*<input name="program" required maxlength="100" placeholder="예) 겨울방학 독서 특강"></label></div>
-<div class="field"><label>희망 반 / 수업 시간<input name="classTime" maxlength="80" placeholder="예) A반 / 오전 10:30"></label></div>
-<div class="field"><label>신청 회차<input name="sessions" maxlength="40" placeholder="예) 8회"></label></div>
-<div class="field full"><label>전달 사항<textarea name="memo" maxlength="500" placeholder="전달할 내용이 있으면 적어 주세요."></textarea></label></div>
-<div class="field full section"><label class="consent"><input type="checkbox" name="privacyConsent" value="동의" required><span>특강 신청 접수와 상담을 위해 학생 정보 및 학부모 연락처를 수집·이용하는 데 동의합니다. 정보는 신청 확인과 상담 목적으로만 사용합니다. 동의를 거부할 수 있으나 신청 접수가 제한될 수 있습니다.</span></label></div>
-<div class="field full"><button id="submitButton" type="submit">신청하기</button><div class="status" id="status" role="status"></div></div>
-</div></form><a class="back" href="index.html">← 책나무 도봉점 링크로 돌아가기</a></div>
+:root{--green:#20583b;--green2:#39785f;--gold:#b18a3d;--ink:#263d35;--muted:#718078;--cream:#fffdf8;--paper:#fff;--line:#dce6dc;--pale:#eff5ec;--closed:#f9e9e7;--blue:#eaf2fa}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f4;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5}
+.wrap{max-width:900px;margin:auto;padding:28px 15px 50px}.hero{text-align:center;padding:13px 8px 25px}.brand{font-size:12px;letter-spacing:.16em;color:var(--green2);font-weight:850}.hero h1{font-size:clamp(29px,6vw,43px);margin:13px 0 8px;letter-spacing:-.06em;color:var(--green)}.hero p{margin:0;color:var(--muted);font-size:14px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 16px}.info div{background:#fff;border:1px solid #edf0e9;border-radius:15px;padding:12px;text-align:center}.info b{display:block;color:var(--green);font-size:13px}.info span{font-size:13px;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid #edf0e9;border-radius:24px;padding:23px;box-shadow:0 10px 28px #334d3910}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{min-width:0}.full{grid-column:1/-1}label,.legend{display:block;font-weight:800;margin:0 0 9px}.req{color:#d56b55}
+input:not([type=radio]):not([type=checkbox]),textarea,select{width:100%;border:1.7px solid var(--line);border-radius:13px;padding:13px 14px;font:inherit;color:var(--ink);background:#fff;min-height:49px;outline:none}input:focus,textarea:focus,select:focus{border-color:#87aa91}textarea{min-height:84px;resize:vertical}
+.choices{display:flex;flex-wrap:wrap;gap:9px}.choice{position:relative;margin:0}.choice input{position:absolute;opacity:0;pointer-events:none}.choice span{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:10px 15px;border:1.8px solid #d5e0d7;border-radius:999px;background:#fff;font-weight:750;cursor:pointer}.choice input:checked+span{border-color:var(--green2);background:#edf5ee;color:var(--green)}
+.section{grid-column:1/-1;border-top:1px solid #edf0e9;padding-top:19px;margin-top:2px}.program{border:1.8px solid #d6e5d8;background:#f5faf4;border-radius:17px;padding:15px 17px}.program b{display:block;font-size:19px;color:var(--green)}.program small{color:var(--muted)}
+.package-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.package{position:relative;margin:0}.package input{position:absolute;opacity:0}.package span{display:block;text-align:center;border:2px solid #dce5d8;border-radius:16px;padding:14px 7px;background:#fff;cursor:pointer}.package strong{display:block;font-size:19px;color:var(--green)}.package em{display:block;font-style:normal;font-size:14px;font-weight:800;color:#3b4650;margin-top:4px}.package input:checked+span{border-color:var(--green);background:#f0f7ef;box-shadow:0 0 0 2px #20583b13}
+.calendar-note{font-size:12px;color:var(--muted);margin:8px 0 13px}.months{display:grid;grid-template-columns:1fr 1fr;gap:14px}.month{border:1.5px solid #dfe7da;border-radius:18px;padding:13px;background:#fff}.month-title{text-align:center;font-size:18px;font-weight:850;color:var(--green);margin:0 0 10px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.weekday{text-align:center;font-size:12px;font-weight:800;color:#738078;padding:5px 0}.weekday:first-child{color:#c45b56}.weekday:last-child{color:#477bb7}.day{min-width:0;aspect-ratio:1;border:0;border-radius:9px;background:#f6f8f4;color:#38473f;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.day.sun{color:#c45b56}.day.sat{color:#477bb7}.day:disabled{background:#f5f5f2;color:#c7cbc6;cursor:not-allowed}.day.closed:disabled{background:#fbefed;color:#d59a92}.day.selected{background:var(--green);color:#fff;box-shadow:0 2px 7px #20583b35}.day.today-hint{outline:1px dashed #9bb8a0}.calendar-legend{display:flex;flex-wrap:wrap;gap:12px;margin:11px 3px 0;color:var(--muted);font-size:11px}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:#f6f8f4;border:1px solid #dfe5dc}.dot.sel{background:var(--green);border-color:var(--green)}.dot.off{background:var(--closed);border-color:#f1d8d3}
+.schedule-box{border:1px solid #e2e9df;border-radius:16px;padding:13px;background:#fbfdf9}.schedule-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}.schedule-top b{font-size:14px}.counter{font-size:13px;color:var(--green2);font-weight:850}.empty{font-size:13px;color:#89958d;padding:8px 2px}.slot-list{display:grid;gap:8px}.slot{display:grid;grid-template-columns:1fr 170px auto;gap:9px;align-items:center;padding:9px 10px;background:#fff;border:1px solid #e8eee6;border-radius:12px}.slot-date{font-size:13px;font-weight:800}.slot select{min-height:42px;padding:8px 10px}.remove{border:0;background:#f7eeee;color:#a45f59;border-radius:10px;padding:9px 10px;font-weight:700;cursor:pointer}
+.total{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;border-radius:13px;background:#f3f7f0;padding:12px 14px}.total span{font-size:13px;color:var(--muted)}.total strong{font-size:18px;color:var(--green)}
+.payment{display:grid;grid-template-columns:1fr 1fr;gap:10px}.payment .choice span{width:100%;border-radius:14px;padding:14px}.payment .choice strong{display:block;font-size:16px}.payment .choice small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}
+.consent{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:12px;font-weight:500}.consent input{width:19px;height:19px;flex:0 0 19px;margin-top:2px}
+.submit{width:100%;border:0;border-radius:15px;background:var(--green);color:#fff;padding:17px;font-size:18px;font-weight:850;cursor:pointer}.submit:disabled{opacity:.6;cursor:wait}.status{display:none;margin-top:13px;padding:13px;border-radius:13px;background:#eef6ed;color:#35664a;font-size:13px}.back{display:block;text-align:center;margin:19px auto 0;color:#64766a;text-decoration:none;font-size:14px}.smallprint{font-size:11px;color:#879188;margin:8px 2px 0}
+@media(max-width:650px){.wrap{padding:19px 11px 38px}.panel{padding:17px}.grid{grid-template-columns:1fr}.full,.section{grid-column:1}.info{grid-template-columns:1fr}.info div{display:flex;justify-content:space-between;align-items:center;text-align:left}.months{grid-template-columns:1fr}.month{padding:12px}.day{font-size:14px}.slot{grid-template-columns:1fr 130px auto}.package-grid{gap:6px}.package span{padding:12px 4px}.package strong{font-size:17px}.package em{font-size:12px}}
+@media(max-width:380px){.slot{grid-template-columns:1fr 116px auto;gap:5px}.slot-date{font-size:12px}.remove{padding:8px 7px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="brand">✿ BOOKTREE DOBONG ✿</div>
+ <h1>몰입독서 특강 신청</h1>
+ <p>1월과 2월의 수업 날짜를 함께 선택해 주세요.</p>
+</header>
+<div class="info">
+ <div><b>수업 기간</b><span>2027. 1. 11. ~ 2. 26.</span></div>
+ <div><b>수업 시간</b><span>매일 오후 1시 ~ 7시 · 1회 60분</span></div>
+ <div><b>운영 방식</b><span>회차 소진 방식 · 결석 시 보강 불가</span></div>
+</div>
+<form class="panel" id="applicationForm">
+<div class="grid">
+ <div class="field"><label for="studentName">학생 이름<span class="req">*</span></label><input id="studentName" name="studentName" required maxlength="40" placeholder="학생 이름"></div>
+ <div class="field"><label for="school">학교<span class="req">*</span></label><input id="school" name="school" required maxlength="60" placeholder="예) 도봉초"></div>
+ <div class="field full"><span class="legend">학년<span class="req">*</span></span><div class="choices">
+  <label class="choice"><input type="radio" name="grade" value="초1" required><span>초1</span></label><label class="choice"><input type="radio" name="grade" value="초2"><span>초2</span></label><label class="choice"><input type="radio" name="grade" value="초3"><span>초3</span></label><label class="choice"><input type="radio" name="grade" value="초4"><span>초4</span></label><label class="choice"><input type="radio" name="grade" value="초5"><span>초5</span></label><label class="choice"><input type="radio" name="grade" value="초6"><span>초6</span></label><label class="choice"><input type="radio" name="grade" value="중1"><span>중1</span></label><label class="choice"><input type="radio" name="grade" value="중2"><span>중2</span></label><label class="choice"><input type="radio" name="grade" value="중3"><span>중3</span></label>
+ </div></div>
+ <div class="field"><span class="legend">재원 여부<span class="req">*</span></span><div class="choices"><label class="choice"><input type="radio" name="studentType" value="재원생" required><span>재원생</span></label><label class="choice"><input type="radio" name="studentType" value="신규"><span>신규</span></label></div></div>
+ <div class="field"><label for="parentPhone">학부모 연락처<span class="req">*</span></label><input id="parentPhone" name="parentPhone" type="tel" inputmode="tel" required maxlength="20" placeholder="010-0000-0000"></div>
+
+ <div class="field full section"><span class="legend">신청 프로그램</span><div class="program"><b>🌱 몰입독서</b><small>회차 소진 방식 · 1회 60분 · 수업 시간 오후 1시~7시</small></div><input type="hidden" name="program" value="몰입독서"></div>
+
+ <div class="field full"><span class="legend">수강 회차 및 수강료<span class="req">*</span></span>
+  <div class="package-grid">
+   <label class="package"><input type="radio" name="package" value="12" data-price="180000" required><span><strong>12회</strong><em>18만 원</em></span></label>
+   <label class="package"><input type="radio" name="package" value="18" data-price="240000"><span><strong>18회</strong><em>24만 원</em></span></label>
+   <label class="package"><input type="radio" name="package" value="30" data-price="360000"><span><strong>30회</strong><em>36만 원</em></span></label>
+  </div>
+  <div class="total"><span id="selectionSummary">수강권을 선택해 주세요.</span><strong id="priceSummary">총 0원</strong></div>
+ </div>
+
+ <div class="field full section">
+  <div class="schedule-top"><span class="legend">수업 날짜 선택 <span class="req">*</span></span><span class="counter" id="selectionCounter">0 / 회차 미선택</span></div>
+  <p class="calendar-note">1월과 2월 달력을 모두 표시했어요. 두 달을 합쳐 선택한 회차만큼 날짜를 골라 주세요. 날짜를 선택한 뒤 아래에서 수업 시작 시간을 지정해 주세요.</p>
+  <div class="months" id="calendarMonths">
+   <section class="month"><h2 class="month-title">2027년 1월</h2><div class="weekdays"><span class="weekday">일</span><span class="weekday">월</span><span class="weekday">화</span><span class="weekday">수</span><span class="weekday">목</span><span class="weekday">금</span><span class="weekday">토</span></div><div class="days" id="calendar-1"></div></section>
+   <section class="month"><h2 class="month-title">2027년 2월</h2><div class="weekdays"><span class="weekday">일</span><span class="weekday">월</span><span class="weekday">화</span><span class="weekday">수</span><span class="weekday">목</span><span class="weekday">금</span><span class="weekday">토</span></div><div class="days" id="calendar-2"></div></section>
+  </div>
+  <div class="calendar-legend"><span><i class="dot sel"></i>선택한 날짜</span><span><i class="dot"></i>선택 가능</span><span><i class="dot off"></i>휴강일</span></div>
+  <div class="schedule-box" style="margin-top:14px">
+   <div class="schedule-top"><b>선택한 수업 일정</b><span class="counter" id="scheduleCounter">0개 선택</span></div>
+   <div class="empty" id="emptySchedule">위 달력에서 수업 날짜를 선택해 주세요.</div>
+   <div class="slot-list" id="slotList"></div>
+  </div>
+  <p class="smallprint">선택 가능 기간: 2027년 1월 11일~2월 26일 · 토·일요일 및 휴강일은 선택할 수 없습니다.<br>휴강일: 1월 25~27일(겨울방학), 2월 8~9일(설 연휴)</p>
+ </div>
+
+ <div class="field full section"><span class="legend">결제 방식<span class="req">*</span></span>
+  <div class="payment choices">
+   <label class="choice"><input type="radio" name="paymentMethod" value="현금결제" required><span><strong>현금결제</strong><small>현금 또는 계좌이체</small></span></label>
+   <label class="choice"><input type="radio" name="paymentMethod" value="모바일 링크 결제"><span><strong>모바일 링크 결제</strong><small>휴대폰으로 결제 링크 발송</small></span></label>
+  </div>
+  <p class="smallprint">결제 방식 선택은 신청 내용 확인을 위한 사전 선택이며, 실제 결제는 학원에서 안내 후 진행됩니다.</p>
+ </div>
+
+ <div class="field full section"><label for="memo">전달 사항</label><textarea id="memo" name="memo" maxlength="500" placeholder="원장에게 전달할 내용이 있으면 적어 주세요."></textarea></div>
+ <div class="field full section"><label class="consent"><input type="checkbox" name="privacyConsent" value="동의" required><span>특강 신청 접수와 상담을 위해 학생 이름, 학교·학년, 학부모 연락처 및 신청 일정을 수집·이용하는 데 동의합니다. 정보는 신청 확인과 상담 목적으로만 사용합니다. 동의를 거부할 수 있으나 신청 접수가 제한될 수 있습니다.</span></label></div>
+ <div class="field full"><button class="submit" id="submitButton" type="submit">신청하기</button><div class="status" id="status" role="status"></div></div>
+</div>
+</form>
+<a class="back" href="index.html">← 책나무 도봉점 링크로 돌아가기</a>
+</div>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAiQose9IO96YMqGPWt94G6LXMS8BC8ktBNOQvPIzaDzUQNk-k2pqPE5D2IOeFJCug/exec";
-const form=document.getElementById("applicationForm"),button=document.getElementById("submitButton"),statusBox=document.getElementById("status");
-form.addEventListener("submit",async ev=>{
- ev.preventDefault();if(!form.reportValidity())return;
- button.disabled=true;button.textContent="접수 중...";
- const data=new URLSearchParams();for(const [k,v] of new FormData(form).entries())data.append(k,v);
+const YEAR = 2027;
+const START_DATE = "2027-01-11";
+const END_DATE = "2027-02-26";
+const HOLIDAYS = new Set(["2027-01-25","2027-01-26","2027-01-27","2027-02-08","2027-02-09"]);
+const TIME_OPTIONS = ["13:00","14:00","15:00","16:00","17:00","18:00"];
+const selected = new Map();
+const form = document.getElementById("applicationForm");
+const slotList = document.getElementById("slotList");
+const emptySchedule = document.getElementById("emptySchedule");
+const selectionCounter = document.getElementById("selectionCounter");
+const scheduleCounter = document.getElementById("scheduleCounter");
+const selectionSummary = document.getElementById("selectionSummary");
+const priceSummary = document.getElementById("priceSummary");
+const statusBox = document.getElementById("status");
+const submitButton = document.getElementById("submitButton");
+const packageInputs = [...document.querySelectorAll('input[name="package"]')];
+
+function pad(n){return String(n).padStart(2,"0");}
+function dateKey(y,m,d){return `${y}-${pad(m)}-${pad(d)}`;}
+function formatKoreanDate(key){const [y,m,d]=key.split("-").map(Number);const dt=new Date(y,m-1,d);const weekdays=["일","월","화","수","목","금","토"];return `${m}월 ${d}일(${weekdays[dt.getDay()]})`;}
+function isAvailable(key, weekday){return key>=START_DATE && key<=END_DATE && weekday>=1 && weekday<=5 && !HOLIDAYS.has(key);}
+function selectedPackage(){return packageInputs.find(input=>input.checked)?.value || "";}
+function selectedPrice(){return Number(packageInputs.find(input=>input.checked)?.dataset.price || 0);}
+function renderCalendar(month){
+ const container=document.getElementById(`calendar-${month}`);container.innerHTML="";
+ const firstDay=new Date(YEAR,month-1,1).getDay();
+ const daysInMonth=new Date(YEAR,month,0).getDate();
+ for(let i=0;i<firstDay;i++){const blank=document.createElement("span");container.appendChild(blank);}
+ for(let day=1;day<=daysInMonth;day++){
+  const key=dateKey(YEAR,month,day);const weekday=new Date(YEAR,month-1,day).getDay();
+  const btn=document.createElement("button");btn.type="button";btn.className="day"+(weekday===0?" sun":weekday===6?" sat":"");btn.textContent=day;
+  const available=isAvailable(key,weekday);btn.disabled=!available; if(HOLIDAYS.has(key))btn.classList.add("closed");
+  if(selected.has(key))btn.classList.add("selected");
+  btn.setAttribute("aria-label",`${formatKoreanDate(key)}${available?" 수업 선택 가능":" 수업 선택 불가"}`);
+  btn.addEventListener("click",()=>toggleDate(key));container.appendChild(btn);
+ }
+}
+function renderAllCalendars(){renderCalendar(1);renderCalendar(2);}
+function updateSummary(){
+ const pkg=selectedPackage();const target=pkg?Number(pkg):0;const count=selected.size;
+ selectionCounter.textContent=pkg?`${count} / ${target}회 선택`:`${count}회 선택`;
+ scheduleCounter.textContent=`${count}개 선택`;
+ selectionSummary.textContent=pkg?`${pkg}회 수강권 선택 · 일정 ${count}/${target}회`:"수강권을 선택해 주세요.";
+ priceSummary.textContent=`총 ${selectedPrice().toLocaleString("ko-KR")}원`;
+ document.querySelectorAll('.package input').forEach(()=>{});
+}
+function renderScheduleList(){
+ slotList.innerHTML="";emptySchedule.style.display=selected.size?"none":"block";
+ [...selected.keys()].sort().forEach(key=>{
+  const row=document.createElement("div");row.className="slot";
+  const date=document.createElement("span");date.className="slot-date";date.textContent=formatKoreanDate(key);
+  const select=document.createElement("select");select.required=true;select.setAttribute("aria-label",`${formatKoreanDate(key)} 수업 시작 시간`);
+  const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="시간 선택";select.appendChild(placeholder);
+  TIME_OPTIONS.forEach(time=>{const option=document.createElement("option");option.value=time;option.textContent=`오후 ${Number(time.slice(0,2))}시`;if(selected.get(key)===time)option.selected=true;select.appendChild(option);});
+  select.addEventListener("change",()=>{selected.set(key,select.value);});
+  const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="삭제";remove.addEventListener("click",()=>{selected.delete(key);renderAllCalendars();renderScheduleList();updateSummary();});
+  row.append(date,select,remove);slotList.appendChild(row);
+ });
+ updateSummary();
+}
+function toggleDate(key){
+ const target=Number(selectedPackage());
+ if(selected.has(key)){selected.delete(key);}else{
+  if(!target){showStatus("먼저 12회, 18회, 30회 중 수강권을 선택해 주세요.");return;}
+  if(selected.size>=target){showStatus(`선택한 수강권은 ${target}회예요. 다른 날짜를 추가하려면 기존 일정을 삭제해 주세요.`);return;}
+  selected.set(key,"");
+ }
+ renderAllCalendars();renderScheduleList();hideStatus();
+}
+function showStatus(message){statusBox.style.display="block";statusBox.textContent=message;}
+function hideStatus(){statusBox.style.display="none";statusBox.textContent="";}
+packageInputs.forEach(input=>input.addEventListener("change",()=>{
+ const target=Number(selectedPackage());
+ if(selected.size>target){const keys=[...selected.keys()].sort();while(keys.length>target){selected.delete(keys.pop());}}
+ renderAllCalendars();renderScheduleList();hideStatus();
+}));
+renderAllCalendars();renderScheduleList();
+
+form.addEventListener("submit",async event=>{
+ event.preventDefault();hideStatus();
+ if(!form.reportValidity())return;
+ const pkg=selectedPackage();if(!pkg){showStatus("수강 회차를 선택해 주세요.");return;}
+ if(selected.size!==Number(pkg)){showStatus(`선택하신 ${pkg}회 수강권에 맞춰 1월과 2월 달력에서 총 ${pkg}개의 날짜를 선택해 주세요. 현재 ${selected.size}개 선택했어요.`);return;}
+ const schedules=[...selected.entries()].sort(([a],[b])=>a.localeCompare(b));
+ const missing=schedules.find(([,time])=>!time);if(missing){showStatus(`${formatKoreanDate(missing[0])}의 수업 시간을 선택해 주세요.`);return;}
+ const scheduleText=schedules.map(([date,time],i)=>`${i+1}회차 ${formatKoreanDate(date)} 오후 ${Number(time.slice(0,2))}시`).join(" / ");
+ const scheduleData=schedules.map(([date,time])=>({date,time,durationMinutes:60}));
+ const data=new URLSearchParams();
+ for(const [key,value] of new FormData(form).entries()){
+  if(!["package","program","schedule","sessions","classTime","scheduleJson"].includes(key))data.append(key,value);
+ }
+ data.set("program","몰입독서");data.set("sessions",`${pkg}회`);data.set("classTime",scheduleText);data.set("scheduleJson",JSON.stringify(scheduleData));data.set("paymentMethod",new FormData(form).get("paymentMethod")||"");data.set("totalPrice",String(selectedPrice()));
+ submitButton.disabled=true;submitButton.textContent="접수 중...";
  try{
-   await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:data});
-   statusBox.style.display="block";statusBox.textContent="신청 내용 전송을 요청했어요. 접수 확인을 위해 학원에서 연락드리겠습니다.";form.reset();
- }catch(err){statusBox.style.display="block";statusBox.textContent="전송에 실패했어요. 잠시 후 다시 시도해 주세요.";}
- finally{button.disabled=false;button.textContent="신청하기";}
+  await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:data});
+  showStatus("신청 내용 전송을 요청했어요. 일정과 결제 방식은 학원 확인 후 최종 확정됩니다. 정확한 접수 여부는 학원에서 확인해 연락드릴게요.");
+  form.reset();selected.clear();renderAllCalendars();renderScheduleList();
+ }catch(error){showStatus("전송에 실패했어요. 잠시 후 다시 시도하거나 학원으로 전화해 주세요.");}
+ finally{submitButton.disabled=false;submitButton.textContent="신청하기";}
 });
-</script></body></html>
+</script>
+</body>
+</html>
